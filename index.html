@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Music — Every track, in full orbit.</title>
+  <meta name="description" content="Lossless Hi-Fi local playback and online streaming unified in one ad-free player for Android, with Windows Desktop and Android Auto coming soon. 13 player styles, 12 word-synced lyrics styles, 18-band EQ, Orbit Connect, and Cloud Sync." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle global film-grain SVG filter definition -->
+  <svg class="svg-defs" aria-hidden="true">
+    <filter id="orbit-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
+
+  <!-- Floating Liquid Glass Pill Navbar (SimpMusic-style) -->
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a href="#top" class="brand" aria-label="Orbit Music Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="orbGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff6b57" />
+                <stop offset="50%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="16" r="14" stroke="url(#orbGrad)" stroke-width="2" opacity="0.35" />
+            <ellipse cx="16" cy="16" rx="13" ry="6.2" transform="rotate(-28 16 16)" stroke="url(#orbGrad)" stroke-width="2.2" />
+            <circle cx="16" cy="16" r="4.2" fill="#ffffff" />
+            <circle cx="25.5" cy="10.8" r="2.2" fill="#ff6b57" />
+          </svg>
+        </span>
+        <span class="brand-name">Orbit Music</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#styles">Styles</a>
+        <a href="#sound">Audio</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-light btn-sm">Download Free</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Liquid Glass Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#top">Home</a>
+      <a href="#lyrics">Lyrics</a>
+      <a href="#features">Features</a>
+      <a href="#styles">Player Styles</a>
+      <a href="#sound">Audio Engine</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: SimpMusic-style Velvety Color-Drenched Card + Real Desktop & Android Stage -->
+    <section class="hero-wrap" id="hero">
+      <div class="container">
+        <div class="hero-band">
+          <div class="panel-grain" aria-hidden="true"></div>
+
+          <div class="hero-head">
+            <div class="hero-left">
+              <a href="#download" class="release-pill">
+                <span class="release-badge">Live</span>
+                <span class="release-text">Orbit Music v1.0 for Android &middot; Desktop &amp; Android Auto coming soon</span>
+                <span class="release-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <h1 class="hero-title">
+                Your music,<br />in full orbit.
+              </h1>
+            </div>
+
+            <div class="hero-right">
+              <p class="hero-lede">
+                Lossless local FLAC and online streaming unified in one ad-free player.
+                Album-colored themes, word-synced lyrics, and live Wi-Fi Orbit Connect control.
+              </p>
+              <div class="hero-cta">
+                <a href="#download" class="btn btn-light btn-lg">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download for Android
+                </a>
+                <a href="#features" class="btn btn-outline-light btn-lg">
+                  Explore Features
+                </a>
+              </div>
+              <p class="hero-meta">Android 8.0+ &amp; Orbit Connect Live &middot; Desktop &amp; Android Auto Soon &middot; Zero Ads</p>
+            </div>
+          </div>
+
+          <!-- Massive Edge-Cropped Desktop + Overlapping Android Stage -->
+          <div class="hero-stage">
+            <div class="hero-desktop-frame">
+              <img src="assets/screens/desktop_home.png" alt="Orbit Music desktop app showing Home library and dynamic player" />
+            </div>
+            <div class="hero-phone-frame">
+              <img src="assets/screens/now_playing.png" alt="Orbit Music Android Now Playing screen with dynamic album colors" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline Platforms Strip -->
+    <div class="platforms-strip">
+      <div class="container platforms-in">
+        <span class="plat-live">Android &middot; Available Now</span>
+        <span class="dot">&middot;</span>
+        <span class="plat-live">Orbit Connect Wi-Fi</span>
+        <span class="dot">&middot;</span>
+        <span>Windows Desktop (Coming Soon)</span>
+        <span class="dot">&middot;</span>
+        <span>Android Auto (Coming Soon)</span>
+        <span class="dot">&middot;</span>
+        <span>Lossless FLAC &amp; Hi-Res</span>
+        <span class="dot">&middot;</span>
+        <span>Online Streaming</span>
+        <span class="dot">&middot;</span>
+        <span>Cloud Sync</span>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1: Interactive Word-Synced Lyrics (OpenTune-inspired) -->
+    <section class="section lyrics-chapter" id="lyrics">
+      <div class="container chapter-grid">
+        <div class="karaoke-stage" id="karaokeStage" aria-label="Interactive word-synced lyrics demo">
+          <button class="k-line" data-line="0" type="button">
+            Turn it up, let the room ignite
+          </button>
+          <button class="k-line" data-line="1" type="button">
+            Every chord paints the glass in light
+          </button>
+          <button class="k-line" data-line="2" type="button">
+            Hold the rhythm from phone to screen
+          </button>
+          <button class="k-line" data-line="3" type="button">
+            Every frequency pure and clean
+          </button>
+        </div>
+
+        <div class="chapter-copy">
+          <span class="eyebrow">REAL WORD-SYNCED LYRICS</span>
+          <h2 class="display-md">
+            Lyrics that <span class="muted">keep time.</span>
+          </h2>
+          <p class="body-lg">
+            Word-by-word karaoke and line-by-line highlighting that stays locked to the beat.
+            Tap any line to jump straight to it, fine-tune timing offsets, or load your own
+            embedded &amp; <code>.lrc</code> files.
+          </p>
+          <div class="pill-row">
+            <span class="mini-pill">12 Lyric Styles</span>
+            <span class="mini-pill">Word-by-Word Sync</span>
+            <span class="mini-pill">Tap to Seek</span>
+            <span class="mini-pill">Local .LRC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Color-Drenched Velvety Feature Panels (SimpMusic-inspired) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head split-head">
+          <h2 class="display-md">
+            Everything a music app should do, <span class="muted">and the parts the others skip.</span>
+          </h2>
+          <p class="body-md">
+            Built from the ground up for people who care about sound quality, album art, and owning their listening experience across every device.
+          </p>
+        </div>
+
+        <!-- Full-Width Panel: Desktop Preview (Coming Soon) & Android -->
+        <div class="velvet-panel panel-indigo panel-wide">
+          <div class="panel-grain" aria-hidden="true"></div>
+          <div class="wide-copy">
+            <span class="panel-tag">DESKTOP PREVIEW &middot; COMING SOON</span>
+            <h3 class="panel-title-lg">Built for big screens, coming to Desktop soon.</h3>
+            <p class="panel-desc">
+              Available now on Android — with a native Windows desktop companion in active development featuring full-screen synced lyrics, sidebar navigation, and deep listening analytics.
+            </p>
+          </div>
+          <div class="wide-stage">
+            <div class="desktop-frame">
+              <img src="assets/screens/desktop_lyrics.png" alt="Orbit Music desktop synced lyrics view" loading="lazy" />
+            </div>
+            <div class="phone-frame phone-overlap">
+              <img src="assets/screens/mobile_search.png" alt="Orbit Music instant search on Android" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Asymmetric 2-Column Color Panels: Lyrics + Orbit Connect -->
+        <div class="velvet-grid-2">
+          <article class="velvet-panel panel-magenta">
+            <div class="panel-grain" aria-hidden="true"></div>
+            <div class="panel-copy">
+              <span class="panel-tag">12 LYRICS STYLES</span>
+              <h3 class="panel-title">Classic, Spatial, Editorial, Karaoke &amp; OLED.</h3>
+              <p class="panel-desc">
+                Switch lyric layouts live while the track plays. Every style adapts automatically to your current album cover.
+              </p>
+            </div>
+            <div class="dual-phones">
+              <div class="phone-frame phone-crop">
+                <img src="assets/screens/lyrics_sync.png" alt="Word-synced lyrics screen" loading="lazy" />
+              </div>
+              <div class="phone-frame phone-crop phone-offset">
+                <img src="assets/screens/lyrics_fullscreen.png" alt="Fullscreen lyrics screen" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="velvet-panel panel-emerald">
+            <div class="panel-grain" aria-hidden="true"></div>
+            <div class="panel-copy">
+              <span class="panel-tag">ORBIT CONNECT &middot; AVAILABLE NOW</span>
+              <h3 class="panel-title">Control playback over Wi-Fi.</h3>
+              <p class="panel-desc">
+                Pair your devices on the same local Wi-Fi network to control playback, switch output, and sync your queue live — zero cables, zero lag.
+              </p>
+            </div>
+            <div class="connect-visual" aria-label="Orbit Connect pairing preview">
+              <div class="connect-node">
+                <div class="node-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div>
+                  <div class="node-label">Orbit Controller</div>
+                  <div class="node-sub">Android &middot; Local Wi-Fi</div>
+                </div>
+              </div>
+              <div class="connect-arc">
+                <span class="arc-dot"></span>
+                <span class="arc-line"></span>
+                <span class="arc-badge">LIVE SYNC</span>
+                <span class="arc-line"></span>
+                <span class="arc-dot"></span>
+              </div>
+              <div class="connect-node">
+                <div class="node-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div>
+                  <div class="node-label">Connected Device</div>
+                  <div class="node-sub">Hi-Res Output &middot; Desktop Support Soon</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3-Column Color Panels: Taste Engine, Insights, Cloud Sync -->
+        <div class="velvet-grid-3">
+          <article class="velvet-panel panel-violet">
+            <div class="panel-grain" aria-hidden="true"></div>
+            <div class="panel-copy">
+              <span class="panel-tag">TASTE ENGINE</span>
+              <h3 class="panel-title">Smart Mixes &amp; Quick Picks.</h3>
+              <p class="panel-desc">
+                Learns what you replay and skip across local files and online streams to craft Daily Mixes that actually fit.
+              </p>
+            </div>
+            <div class="single-phone-crop">
+              <div class="phone-frame phone-crop">
+                <img src="assets/screens/mobile_home.png" alt="Orbit Music Daily Mixes and Home screen" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="velvet-panel panel-amber">
+            <div class="panel-grain" aria-hidden="true"></div>
+            <div class="panel-copy">
+              <span class="panel-tag">LISTENING INSIGHTS</span>
+              <h3 class="panel-title">Your sound, mapped.</h3>
+              <p class="panel-desc">
+                Real listening time, top songs ranked by listen score, streaks, genre breakdowns, and daily listening heatmaps.
+              </p>
+            </div>
+            <div class="single-phone-crop">
+              <div class="phone-frame phone-crop">
+                <img src="assets/screens/mobile_analyze.png" alt="Orbit Music Listening Insights screen" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="velvet-panel panel-cobalt">
+            <div class="panel-grain" aria-hidden="true"></div>
+            <div class="panel-copy">
+              <span class="panel-tag">CLOUD SYNC</span>
+              <h3 class="panel-title">Synced everywhere.</h3>
+              <p class="panel-desc">
+                Keep your playlists, favorites, top songs, and taste profile safely backed up on Android today — ready for Desktop &amp; Android Auto as they roll out.
+              </p>
+            </div>
+            <div class="single-phone-crop">
+              <div class="phone-frame phone-crop">
+                <img src="assets/screens/mobile_library.png" alt="Orbit Music synced library screen" loading="lazy" />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Upgraded Interactive Player Styles Showcase -->
+    <section class="section styles-section" id="styles">
+      <div class="container">
+        <div class="styles-band">
+          <div class="panel-grain" aria-hidden="true"></div>
+
+          <div class="styles-top">
+            <div class="styles-title-wrap">
+              <span class="panel-tag">13 PLAYER STYLES &amp; DYNAMIC THEMES</span>
+              <h2 class="display-md">A player <span class="styles-muted">that's yours.</span></h2>
+              <p class="styles-sub">
+                Switch Now Playing layouts live without pausing the music. Every style pulls its palette straight from the current album cover.
+              </p>
+            </div>
+
+            <div class="styles-controls">
+              <span class="styles-counter" id="stylesCounter">01 / 13</span>
+              <div class="rail-nav">
+                <button class="rail-btn" id="railPrev" type="button" aria-label="Previous style">&larr;</button>
+                <button class="rail-btn" id="railNext" type="button" aria-label="Next style">&rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick-jump style pills -->
+          <div class="styles-pills" id="stylesPills" role="tablist" aria-label="Jump to player style">
+            <button class="style-pill active" data-index="0" type="button">01 Vista</button>
+            <button class="style-pill" data-index="1" type="button">02 Immersive</button>
+            <button class="style-pill" data-index="2" type="button">03 Arc</button>
+            <button class="style-pill" data-index="3" type="button">04 Card</button>
+            <button class="style-pill" data-index="4" type="button">05 Disc</button>
+            <button class="style-pill" data-index="5" type="button">06 Studio</button>
+            <button class="style-pill" data-index="6" type="button">07 Classic</button>
+            <button class="style-pill" data-index="7" type="button">08 Fullbleed</button>
+            <button class="style-pill" data-index="8" type="button">09 Capsule</button>
+            <button class="style-pill" data-index="9" type="button">10 M3 Wavy</button>
+            <button class="style-pill" data-index="10" type="button">11 M3 Scallop</button>
+            <button class="style-pill" data-index="11" type="button">12 M3 Clover</button>
+            <button class="style-pill" data-index="12" type="button">13 M3 Burst</button>
+          </div>
+
+          <!-- Edge-faded interactive phone rail -->
+          <div class="styles-rail-wrap">
+            <div class="styles-rail" id="stylesRail" tabindex="0" aria-label="All 13 player styles gallery">
+              <figure class="style-item active" data-index="0">
+                <div class="phone-bezel"><img src="assets/styles/01.png" alt="Orbit Music Vista player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">01</span> Vista</figcaption>
+              </figure>
+              <figure class="style-item" data-index="1">
+                <div class="phone-bezel"><img src="assets/styles/02.png" alt="Orbit Music Immersive player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">02</span> Immersive</figcaption>
+              </figure>
+              <figure class="style-item" data-index="2">
+                <div class="phone-bezel"><img src="assets/styles/03.png" alt="Orbit Music Arc player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">03</span> Arc</figcaption>
+              </figure>
+              <figure class="style-item" data-index="3">
+                <div class="phone-bezel"><img src="assets/styles/04.png" alt="Orbit Music Card player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">04</span> Card</figcaption>
+              </figure>
+              <figure class="style-item" data-index="4">
+                <div class="phone-bezel"><img src="assets/styles/05.png" alt="Orbit Music Disc player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">05</span> Disc</figcaption>
+              </figure>
+              <figure class="style-item" data-index="5">
+                <div class="phone-bezel"><img src="assets/styles/06.png" alt="Orbit Music Studio player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">06</span> Studio</figcaption>
+              </figure>
+              <figure class="style-item" data-index="6">
+                <div class="phone-bezel"><img src="assets/styles/07.png" alt="Orbit Music Classic player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">07</span> Classic</figcaption>
+              </figure>
+              <figure class="style-item" data-index="7">
+                <div class="phone-bezel"><img src="assets/styles/08.png" alt="Orbit Music Fullbleed player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">08</span> Fullbleed</figcaption>
+              </figure>
+              <figure class="style-item" data-index="8">
+                <div class="phone-bezel"><img src="assets/styles/09.png" alt="Orbit Music Capsule player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">09</span> Capsule</figcaption>
+              </figure>
+              <figure class="style-item" data-index="9">
+                <div class="phone-bezel"><img src="assets/styles/10.png" alt="Orbit Music M3 Wavy player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">10</span> M3 Wavy</figcaption>
+              </figure>
+              <figure class="style-item" data-index="10">
+                <div class="phone-bezel"><img src="assets/styles/11.png" alt="Orbit Music M3 Scallop player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">11</span> M3 Scallop</figcaption>
+              </figure>
+              <figure class="style-item" data-index="11">
+                <div class="phone-bezel"><img src="assets/styles/12.png" alt="Orbit Music M3 Clover player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">12</span> M3 Clover</figcaption>
+              </figure>
+              <figure class="style-item" data-index="12">
+                <div class="phone-bezel"><img src="assets/styles/13.png" alt="Orbit Music M3 Burst player style" loading="lazy" /></div>
+                <figcaption><span class="style-idx">13</span> M3 Burst</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Progress Track -->
+          <div class="styles-footer-bar">
+            <div class="styles-progress-track">
+              <div class="styles-progress-fill" id="stylesProgressFill"></div>
+            </div>
+            <span class="styles-hint">Drag, scroll, or pick a style above</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Hairline Audio Specs & Feature Chips (OpenTune restraint) -->
+    <section class="section sound-section" id="sound">
+      <div class="container sound-grid">
+        <div class="sound-head">
+          <span class="eyebrow">AUDIO ENGINE</span>
+          <h2 class="display-md">Sound, <span class="muted">taken seriously.</span></h2>
+          <p class="body-md">
+            Powered by <code>mpv</code> for rock-solid playback across every lossless format, paired with real-time artwork shaders and precision EQ.
+          </p>
+        </div>
+
+        <dl class="specs-grid">
+          <div class="spec-item">
+            <dt><span class="spec-num">01</span> Studio mpv Playback</dt>
+            <dd>Native FLAC, WAV, ALAC, Opus, AAC, and MP3 decoding with live codec, bitrate, and sample-rate badges.</dd>
+          </div>
+          <div class="spec-item">
+            <dt><span class="spec-num">02</span> 18-Band Equalizer</dt>
+            <dd>Drag the frequency curve (±20 dB per band) with custom presets, bass boost, and tonal tilt controls.</dd>
+          </div>
+          <div class="spec-item">
+            <dt><span class="spec-num">03</span> Artwork Visualizers &amp; Shaders</dt>
+            <dd>GPU-accelerated ferrofluid, ink, mirror, and ambient motion artwork effects that react to your track.</dd>
+          </div>
+          <div class="spec-item">
+            <dt><span class="spec-num">04</span> Local + Online Unified</dt>
+            <dd>Point Orbit at your local music folders and stream online in one library, one queue, and one search bar.</dd>
+          </div>
+          <div class="spec-item">
+            <dt><span class="spec-num">05</span> Picks Up Where You Left Off</dt>
+            <dd>Your active queue, track, and exact timestamp restore instantly every time you reopen the app.</dd>
+          </div>
+          <div class="spec-item">
+            <dt><span class="spec-num">06</span> Instant Search</dt>
+            <dd>Search across songs, albums, artists, folders, or even a remembered line of lyrics in milliseconds.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="container chips-block">
+        <p class="chips-label">Also in Orbit Music</p>
+        <div class="chips-wrap">
+          <span class="chip">12 Android Home Widgets</span>
+          <span class="chip">14 Languages</span>
+          <span class="chip">Daily Mixes</span>
+          <span class="chip">Quick Picks</span>
+          <span class="chip">Listen Score Rankings</span>
+          <span class="chip">Daily Listening Heatmaps</span>
+          <span class="chip">Android Auto (Soon)</span>
+          <span class="chip">Sleep Timer</span>
+          <span class="chip">Motion Artwork</span>
+          <span class="chip">Export &amp; Backup Data</span>
+          <span class="chip">Windows Desktop (Soon)</span>
+          <span class="chip">Zero Ads</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Download Section (SimpMusic cobalt card + OpenTune steps & rows) -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-shell">
+          <div class="download-grid">
+            <!-- Featured Android Cobalt Card -->
+            <div class="velvet-panel panel-cobalt download-android">
+              <div class="panel-grain" aria-hidden="true"></div>
+              <div class="dl-top">
+                <span class="panel-tag">ANDROID 8.0+ &middot; AVAILABLE NOW</span>
+                <h2 class="display-sm">Get Orbit Music for Android.</h2>
+                <p class="panel-desc">
+                  ARM64 release APK with lossless mpv playback, 13 player styles, 12 word-synced lyrics styles, 12 home-screen widgets, and Cloud Sync.
+                </p>
+                <div class="dl-buttons">
+                  <a href="#" class="btn btn-light btn-lg">Download APK</a>
+                  <a href="#faq" class="btn btn-outline-light btn-lg">Install Guide</a>
+                </div>
+              </div>
+
+              <ol class="install-steps">
+                <li><span class="step-idx">1</span><div><strong>Download the APK</strong><p>Grab the latest ARM64 build directly.</p></div></li>
+                <li><span class="step-idx">2</span><div><strong>Allow installation</strong><p>Tap the file and approve unknown apps once.</p></div></li>
+                <li><span class="step-idx">3</span><div><strong>Press play</strong><p>Import local folders or sign in for Cloud Sync.</p></div></li>
+              </ol>
+            </div>
+
+            <!-- Coming Soon Platforms (Windows Desktop, Android Auto, Orbit Connect) -->
+            <div class="download-other">
+              <div class="dl-row">
+                <div>
+                  <span class="dl-kicker">DESKTOP <span class="soon-badge">COMING SOON</span></span>
+                  <h3>Windows</h3>
+                  <p>Native desktop sidebar, wide grids, keyboard shortcuts, and full-screen synced lyrics.</p>
+                </div>
+                <span class="btn btn-soon" aria-disabled="true">Coming Soon</span>
+              </div>
+
+              <div class="dl-row">
+                <div>
+                  <span class="dl-kicker">IN-CAR <span class="soon-badge">COMING SOON</span></span>
+                  <h3>Android Auto</h3>
+                  <p>Clean dashboard controls, voice-friendly browsing, and lossless playback built for the road.</p>
+                </div>
+                <span class="btn btn-soon" aria-disabled="true">Coming Soon</span>
+              </div>
+
+              <div class="dl-row">
+                <div>
+                  <span class="dl-kicker">LOCAL WI-FI <span class="live-badge">AVAILABLE NOW</span></span>
+                  <h3>Orbit Connect</h3>
+                  <p>Pair devices over local Wi-Fi to control playback, switch output, and sync your queue live — included in Android today.</p>
+                </div>
+                <a href="#features" class="btn btn-glass">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: FAQ Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="display-md">Questions, <span class="muted">answered.</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Is Orbit Music really free with zero ads?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>Yes. Orbit Music has no ads, no paywalls, and no subscriptions. Play your own local files or stream online without interruptions.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I use Orbit Music completely offline?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>Absolutely. Point Orbit at your local music folders to play FLAC, WAV, ALAC, Opus, AAC, and MP3 offline. Cloud Sync and online streaming are optional.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which platforms are available right now?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>Orbit Music and Orbit Connect are available right now on Android (8.0+). Windows Desktop and Android Auto are coming soon.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What syncs with Cross-Platform Cloud Sync?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>Your playlists, favorites, top songs, listening insights, and Taste Engine recommendations stay safely synced on Android today and will carry straight over to Desktop once it launches.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which audio formats and lyrics formats are supported?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>Powered by mpv, Orbit plays FLAC, WAV, ALAC, Opus, AAC, MP3, OGG, and more. Lyrics support word-synced karaoke, line-synced <code>.lrc</code> files, and embedded tags across 12 visual styles.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: SimpMusic-inspired dramatic magenta-violet gradient + giant cropped wordmark -->
+  <footer class="footer">
+    <div class="panel-grain" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-cta">
+        <h2 class="display-lg">Press play. Step into Orbit.</h2>
+        <p class="footer-sub">Lossless local music, online streams, and cross-device control — free and ad-free.</p>
+        <div class="footer-btns">
+          <a href="#download" class="btn btn-light btn-lg">Download Orbit Music</a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-brand-col">
+          <div class="brand-name">Orbit Music</div>
+          <p>Crafted for listeners who care about sound, artwork, and owning their music experience.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#styles">Player Styles</a>
+          <a href="#sound">Audio Engine</a>
+          <a href="#download">Download</a>
+        </div>
+        <div>
+          <h4>Platforms</h4>
+          <a href="#download">Android APK</a>
+          <a href="#download">Windows <span class="footer-soon">Soon</span></a>
+          <a href="#download">Android Auto <span class="footer-soon">Soon</span></a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#lyrics">Synced Lyrics</a>
+          <a href="#features">Orbit Connect</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Orbit Music. All rights reserved.</span>
+        <span>Android Available Now &middot; Desktop &amp; Android Auto Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">Orbit Music</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
