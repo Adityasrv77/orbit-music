@@ -9,6 +9,28 @@ on:
         description: 'Force send immediately regardless of local hour'
         type: boolean
         default: false
+      type:
+        description: 'Notification action (auto, play_track, open_playlist, open_artist, daily_mix)'
+        type: choice
+        options:
+          - auto
+          - play_track
+          - open_playlist
+          - open_artist
+          - daily_mix
+        default: auto
+      target:
+        description: 'Optional videoId/song name, playlistId/query, or artist name'
+        type: string
+        default: ''
+      title:
+        description: 'Optional custom notification title'
+        type: string
+        default: ''
+      body:
+        description: 'Optional custom notification body'
+        type: string
+        default: ''
 
 jobs:
   trigger-daily-recommendations:
@@ -19,6 +41,10 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           NEON_API_URL: ${{ vars.NEON_API_URL || 'https://br-patient-base-bo94vrhz-api.compute.c-11.us-east-2.aws.neon.tech' }}
           FORCE_SEND: ${{ inputs.force || 'false' }}
+          NOTIF_TYPE: ${{ inputs.type || 'auto' }}
+          NOTIF_TARGET: ${{ inputs.target || '' }}
+          NOTIF_TITLE: ${{ inputs.title || '' }}
+          NOTIF_BODY: ${{ inputs.body || '' }}
         run: |
           if [ -z "$CRON_SECRET" ]; then
             echo "CRON_SECRET is not set"
@@ -28,6 +54,9 @@ jobs:
           if [ "$FORCE_SEND" = "true" ]; then
             URL="${URL}?force=true"
           fi
+          PAYLOAD=$(python3 -c 'import json, os; print(json.dumps({"type": os.environ["NOTIF_TYPE"], "target": os.environ["NOTIF_TARGET"], "title": os.environ["NOTIF_TITLE"], "body": os.environ["NOTIF_BODY"]}))')
           curl --fail-with-body -sS -X POST \
             -H "x-cron-secret: $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
             "$URL"
