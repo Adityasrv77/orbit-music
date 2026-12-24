@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force send immediately regardless of local hour'
+        type: boolean
+        default: false
 
 jobs:
   trigger-daily-recommendations:
@@ -13,11 +18,16 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           NEON_API_URL: ${{ vars.NEON_API_URL || 'https://br-patient-base-bo94vrhz-api.compute.c-11.us-east-2.aws.neon.tech' }}
+          FORCE_SEND: ${{ inputs.force || 'false' }}
         run: |
           if [ -z "$CRON_SECRET" ]; then
             echo "CRON_SECRET is not set"
             exit 1
           fi
+          URL="$NEON_API_URL/v1/cron/daily-recommendations"
+          if [ "$FORCE_SEND" = "true" ]; then
+            URL="${URL}?force=true"
+          fi
           curl --fail-with-body -sS -X POST \
             -H "x-cron-secret: $CRON_SECRET" \
-            "$NEON_API_URL/v1/cron/daily-recommendations"
+            "$URL"
