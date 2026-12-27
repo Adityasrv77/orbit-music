@@ -1,0 +1,19 @@
+[[redirects]]
+  from = "/song"
+  to = "/share.html"
+  status = 200
+
+[[redirects]]
+  from = "/playlist"
+  to = "/share.html"
+  status = 200
+
+[[redirects]]
+  from = "/artist"
+  to = "/share.html"
+  status = 200
+
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"

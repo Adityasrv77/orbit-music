@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.orbit.music",
+      "sha256_cert_fingerprints": [
+        "3B:D6:AD:7D:7A:9E:BE:FA:DF:EC:70:38:00:B4:0D:76:E3:97:B1:0A:30:5D:1E:02:13:C0:C9:C9:F9:D7:49:76"
+      ]
+    }
+  }
+]

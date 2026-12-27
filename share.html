@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Music — Open Shared Link</title>
+  <meta name="description" content="Listen on Orbit Music — lossless local playback and online streaming in one ad-free player." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, rgba(192, 132, 252, 0.2), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.18), transparent 45%),
+                  #090a0f;
+      color: #fff;
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+    .share-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      backdrop-filter: blur(18px);
+    }
+    .share-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c084fc;
+      background: rgba(192, 132, 252, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .share-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .share-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 0 0 24px;
+    }
+    .share-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .share-btn-primary {
+      display: block;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #090a0f;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .share-btn-secondary {
+      display: block;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="share-card">
+    <span class="share-badge" id="kindBadge">Orbit Music</span>
+    <h1 class="share-title" id="itemTitle">Open in Orbit Music</h1>
+    <p class="share-sub" id="itemSub">Tap below to open in the app or download Orbit Music.</p>
+    <div class="share-actions">
+      <a class="share-btn-primary" id="openAppBtn" href="orbitmusic://">Open in Orbit Music</a>
+      <a class="share-btn-secondary" href="https://orbitmusics.netlify.app/#download">Download Orbit Music</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      var params = new URLSearchParams(window.location.search);
+      var search = window.location.search || '';
+      var badge = document.getElementById('kindBadge');
+      var title = document.getElementById('itemTitle');
+      var sub = document.getElementById('itemSub');
+      var openBtn = document.getElementById('openAppBtn');
+
+      var kind = (path === 'song' || path === 'playlist' || path === 'artist') ? path : 'song';
+      if (kind === 'song') {
+        badge.textContent = 'Shared Song';
+        title.textContent = params.get('t') || 'Shared Song';
+        sub.textContent = params.get('a') ? ('by ' + params.get('a')) : 'Play this track in Orbit Music';
+      } else if (kind === 'playlist') {
+        badge.textContent = 'Shared Playlist';
+        title.textContent = params.get('n') || params.get('name') || 'Shared Playlist';
+        var ids = (params.get('ids') || '').split(',').filter(Boolean);
+        sub.textContent = ids.length ? (ids.length + ' tracks • Open in Orbit Music') : 'Open playlist in Orbit Music';
+      } else {
+        badge.textContent = 'Shared Artist';
+        title.textContent = params.get('name') || params.get('n') || 'Artist';
+        sub.textContent = 'Listen to this artist in Orbit Music';
+      }
+
+      var customUri = 'orbitmusic://' + kind + search;
+      var fallback = encodeURIComponent('https://orbitmusics.netlify.app/#download');
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      openBtn.href = isAndroid
+        ? ('intent://' + kind + search + '#Intent;scheme=orbitmusic;package=com.orbit.music;S.browser_fallback_url=' + fallback + ';end')
+        : customUri;
+    })();
+  </script>
+</body>
+</html>
