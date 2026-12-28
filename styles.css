@@ -99,8 +99,6 @@ code {
 
 .section {
   padding: clamp(72px, 9vw, 136px) 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
 }
 
 /* Typography */
@@ -466,12 +464,10 @@ h1, h2, h3, h4, .brand-name, .display-xl, .display-lg, .display-md, .display-sm 
 
 @keyframes stageSlideUp {
   from {
-    opacity: 0;
-    transform: translate3d(0, 56px, 0) scale(0.97);
+    transform: translate3d(0, 18px, 0);
   }
   to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -610,7 +606,7 @@ h1, h2, h3, h4, .brand-name, .display-xl, .display-lg, .display-md, .display-sm 
   border-bottom: none;
   background: #0a0a10;
   box-shadow: 0 30px 80px -12px rgba(0, 0, 0, 0.8);
-  animation: stageSlideUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: stageSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform;
 }
 
@@ -644,8 +640,8 @@ h1, h2, h3, h4, .brand-name, .display-xl, .display-lg, .display-md, .display-sm 
     0 28px 70px -10px rgba(0, 0, 0, 0.88),
     0 0 0 1px rgba(255, 255, 255, 0.22);
   animation:
-    stageSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both,
-    phoneFloat 6s ease-in-out 1.45s infinite;
+    stageSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    phoneFloat 6s ease-in-out 0.65s infinite;
   will-change: transform;
 }
 
