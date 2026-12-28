@@ -9,20 +9,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preload" as="image" href="assets/screens/desktop_home.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/screens/now_playing.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle global film-grain SVG filter definition -->
-  <svg class="svg-defs" aria-hidden="true">
-    <filter id="orbit-grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-    </filter>
-  </svg>
-
   <!-- Floating Liquid Glass Pill Navbar (SimpMusic-style) -->
   <header class="nav" id="nav">
     <div class="nav-in">
@@ -114,10 +108,10 @@
           <!-- Massive Edge-Cropped Desktop + Overlapping Android Stage -->
           <div class="hero-stage">
             <div class="hero-desktop-frame">
-              <img src="assets/screens/desktop_home.png" alt="Orbit Music desktop app showing Home library and dynamic player" />
+              <img src="assets/screens/desktop_home.webp" alt="Orbit Music desktop app showing Home library and dynamic player" fetchpriority="high" decoding="async" />
             </div>
             <div class="hero-phone-frame">
-              <img src="assets/screens/now_playing.png" alt="Orbit Music Android Now Playing screen with dynamic album colors" />
+              <img src="assets/screens/now_playing.webp" alt="Orbit Music Android Now Playing screen with dynamic album colors" fetchpriority="high" decoding="async" />
             </div>
           </div>
         </div>
@@ -205,10 +199,10 @@
           </div>
           <div class="wide-stage">
             <div class="desktop-frame">
-              <img src="assets/screens/desktop_lyrics.png" alt="Orbit Music desktop synced lyrics view" loading="lazy" />
+              <img src="assets/screens/desktop_lyrics.webp" alt="Orbit Music desktop synced lyrics view" loading="lazy" decoding="async" />
             </div>
             <div class="phone-frame phone-overlap">
-              <img src="assets/screens/mobile_search.png" alt="Orbit Music instant search on Android" loading="lazy" />
+              <img src="assets/screens/mobile_search.webp" alt="Orbit Music instant search on Android" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -226,10 +220,10 @@
             </div>
             <div class="dual-phones">
               <div class="phone-frame phone-crop">
-                <img src="assets/screens/lyrics_sync.png" alt="Word-synced lyrics screen" loading="lazy" />
+                <img src="assets/screens/lyrics_sync.webp" alt="Word-synced lyrics screen" loading="lazy" decoding="async" />
               </div>
               <div class="phone-frame phone-crop phone-offset">
-                <img src="assets/screens/lyrics_fullscreen.png" alt="Fullscreen lyrics screen" loading="lazy" />
+                <img src="assets/screens/lyrics_fullscreen.webp" alt="Fullscreen lyrics screen" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -286,7 +280,7 @@
             </div>
             <div class="single-phone-crop">
               <div class="phone-frame phone-crop">
-                <img src="assets/screens/mobile_home.png" alt="Orbit Music Daily Mixes and Home screen" loading="lazy" />
+                <img src="assets/screens/mobile_home.webp" alt="Orbit Music Daily Mixes and Home screen" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -302,7 +296,7 @@
             </div>
             <div class="single-phone-crop">
               <div class="phone-frame phone-crop">
-                <img src="assets/screens/mobile_analyze.png" alt="Orbit Music Listening Insights screen" loading="lazy" />
+                <img src="assets/screens/mobile_analyze.webp" alt="Orbit Music Listening Insights screen" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -318,7 +312,7 @@
             </div>
             <div class="single-phone-crop">
               <div class="phone-frame phone-crop">
-                <img src="assets/screens/mobile_library.png" alt="Orbit Music synced library screen" loading="lazy" />
+                <img src="assets/screens/mobile_library.webp" alt="Orbit Music synced library screen" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -371,55 +365,55 @@
           <div class="styles-rail-wrap">
             <div class="styles-rail" id="stylesRail" tabindex="0" aria-label="All 13 player styles gallery">
               <figure class="style-item active" data-index="0">
-                <div class="phone-bezel"><img src="assets/styles/01.png" alt="Orbit Music Vista player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/01.webp" alt="Orbit Music Vista player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">01</span> Vista</figcaption>
               </figure>
               <figure class="style-item" data-index="1">
-                <div class="phone-bezel"><img src="assets/styles/02.png" alt="Orbit Music Immersive player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/02.webp" alt="Orbit Music Immersive player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">02</span> Immersive</figcaption>
               </figure>
               <figure class="style-item" data-index="2">
-                <div class="phone-bezel"><img src="assets/styles/03.png" alt="Orbit Music Arc player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/03.webp" alt="Orbit Music Arc player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">03</span> Arc</figcaption>
               </figure>
               <figure class="style-item" data-index="3">
-                <div class="phone-bezel"><img src="assets/styles/04.png" alt="Orbit Music Card player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/04.webp" alt="Orbit Music Card player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">04</span> Card</figcaption>
               </figure>
               <figure class="style-item" data-index="4">
-                <div class="phone-bezel"><img src="assets/styles/05.png" alt="Orbit Music Disc player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/05.webp" alt="Orbit Music Disc player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">05</span> Disc</figcaption>
               </figure>
               <figure class="style-item" data-index="5">
-                <div class="phone-bezel"><img src="assets/styles/06.png" alt="Orbit Music Studio player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/06.webp" alt="Orbit Music Studio player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">06</span> Studio</figcaption>
               </figure>
               <figure class="style-item" data-index="6">
-                <div class="phone-bezel"><img src="assets/styles/07.png" alt="Orbit Music Classic player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/07.webp" alt="Orbit Music Classic player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">07</span> Classic</figcaption>
               </figure>
               <figure class="style-item" data-index="7">
-                <div class="phone-bezel"><img src="assets/styles/08.png" alt="Orbit Music Fullbleed player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/08.webp" alt="Orbit Music Fullbleed player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">08</span> Fullbleed</figcaption>
               </figure>
               <figure class="style-item" data-index="8">
-                <div class="phone-bezel"><img src="assets/styles/09.png" alt="Orbit Music Capsule player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/09.webp" alt="Orbit Music Capsule player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">09</span> Capsule</figcaption>
               </figure>
               <figure class="style-item" data-index="9">
-                <div class="phone-bezel"><img src="assets/styles/10.png" alt="Orbit Music M3 Wavy player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/10.webp" alt="Orbit Music M3 Wavy player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">10</span> M3 Wavy</figcaption>
               </figure>
               <figure class="style-item" data-index="10">
-                <div class="phone-bezel"><img src="assets/styles/11.png" alt="Orbit Music M3 Scallop player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/11.webp" alt="Orbit Music M3 Scallop player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">11</span> M3 Scallop</figcaption>
               </figure>
               <figure class="style-item" data-index="11">
-                <div class="phone-bezel"><img src="assets/styles/12.png" alt="Orbit Music M3 Clover player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/12.webp" alt="Orbit Music M3 Clover player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">12</span> M3 Clover</figcaption>
               </figure>
               <figure class="style-item" data-index="12">
-                <div class="phone-bezel"><img src="assets/styles/13.png" alt="Orbit Music M3 Burst player style" loading="lazy" /></div>
+                <div class="phone-bezel"><img src="assets/styles/13.webp" alt="Orbit Music M3 Burst player style" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="style-idx">13</span> M3 Burst</figcaption>
               </figure>
             </div>
@@ -655,6 +649,6 @@
     <div class="footer-watermark" aria-hidden="true">Orbit Music</div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
